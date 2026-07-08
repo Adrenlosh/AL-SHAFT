@@ -1,2 +1,2 @@
-﻿using var game = new AL_SHAFT.Game1();
+﻿using var game = new ALSHAFT.GameMain();
 game.Run();
