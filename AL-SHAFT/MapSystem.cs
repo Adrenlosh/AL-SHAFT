@@ -26,14 +26,11 @@ namespace ALSHAFT
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             _timer += deltaTime;
 
-            if(_timer >= 1f)
+            if(_timer >= 1.3f)
             {
                 _timer = 0f;
                 Normal newPlatform = new Normal();
-                newPlatform.Position = new Vector2(
-                    x: Random.Shared.Next(0, _screenBound.Width - (int)newPlatform.Size.X),
-                    y: _screenBound.Height
-                );
+                newPlatform.Position = new Vector2(Random.Shared.Next(0, _screenBound.Width - (int)newPlatform.Size.X), _screenBound.Height);
                 Platforms.Add(newPlatform);
             }
 

@@ -15,7 +15,7 @@
 
 #---------------------------------- Content ---------------------------------#
 
-#begin Images/background.png
+#begin Atlas/player.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -25,7 +25,24 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/background.png
+/build:Atlas/player.png
+
+#begin Fonts/Zfull-GB_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Fonts/Zfull-GB_0.png
+
+#begin Fonts/Zfull-GB.fnt
+/importer:BitmapFontImporter
+/processor:BitmapFontProcessor
+/build:Fonts/Zfull-GB.fnt
 
 #begin Images/background.png
 /importer:TextureImporter
