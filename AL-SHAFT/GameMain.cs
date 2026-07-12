@@ -10,7 +10,6 @@ namespace ALSHAFT
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private Texture2D _player;
         private Texture2D _background;
         private BitmapFont _font;
         private Vector2 _backgroundOffset;
@@ -32,7 +31,7 @@ namespace ALSHAFT
         {
             base.Initialize();
             MapSystem.Initialize(GraphicsDevice.PresentationParameters.Bounds);
-            player = new Player();
+            player = new Player(Content.Load<Texture2D>("Atlas/player"));
             _backgroundOffset = Vector2.Zero;
             _backgroundDestination = GraphicsDevice.PresentationParameters.Bounds;
         }
@@ -41,7 +40,6 @@ namespace ALSHAFT
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _background = Content.Load<Texture2D>("Images/background");
-            _player = Content.Load<Texture2D>("Atlas/player");
             _font = Content.Load<BitmapFont>("Fonts/Zfull-GB");
         }
 
@@ -55,6 +53,7 @@ namespace ALSHAFT
             _backgroundOffset.X %= _background.Width;
             _backgroundOffset.Y %= _background.Height;
 
+            player.Update(gameTime);
             base.Update(gameTime);
         }
 
@@ -67,7 +66,7 @@ namespace ALSHAFT
             _spriteBatch.End();
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             MapSystem.Draw(_spriteBatch);
-            _spriteBatch.Draw(_player, new Vector2(200, 200), Color.White);
+            player.Draw(_spriteBatch);
             _spriteBatch.End();
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             _spriteBatch.DrawString(_font, $"AL-SHAFT\n.NET {Environment.Version}", Vector2.Zero, Color.White);
